@@ -1,0 +1,26 @@
+Table,Field,Type
+Waitlist,Email,Email
+Waitlist,SessionId,Single line text
+Waitlist,Source,Single line text
+Waitlist,CreatedAt,Date with time
+Logs,SessionId,Single line text
+Logs,EventType,Single select or single line text
+Logs,Platform,Single line text
+Logs,Task,Long text
+Logs,Notes,Long text
+Logs,Mode,Single line text
+Logs,SelfFeel,Long text
+Logs,Vibes,Single line text
+Logs,Tone,Single line text
+Logs,Polish,Single line text
+Logs,Energy,Single line text
+Logs,Draft1Title,Single line text
+Logs,Draft1Body,Long text
+Logs,Draft2Title,Single line text
+Logs,Draft2Body,Long text
+Logs,Draft3Title,Single line text
+Logs,Draft3Body,Long text
+Logs,SelectedDraftTitle,Single line text
+Logs,SelectedDraftBody,Long text
+Logs,Email,Email
+Logs,CreatedAt,Date with time

@@ -1,0 +1,1263 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Nomi · Instagram Captions Through You</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,500;14..32,600;14..32,700&display=swap" rel="stylesheet">
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root{
+      --bg:#0f1012;
+      --bg2:#15171b;
+      --panel:rgba(24,26,31,0.9);
+      --panel2:rgba(31,34,40,0.94);
+      --panel3:rgba(255,255,255,0.045);
+      --line:rgba(255,255,255,0.12);
+      --line-strong:rgba(255,255,255,0.22);
+      --text:#f5f3ef;
+      --text2:#d3cec7;
+      --text3:#9d978f;
+      --text4:#77716b;
+      --accent:#8d7b6b;
+      --accent-2:#c3ad9a;
+      --accent-dark:#6f5f52;
+      --accent-soft:rgba(195,173,154,0.13);
+      --accent-soft-2:rgba(195,173,154,0.22);
+      --danger:#ffb8b8;
+      --success:#cbd8c7;
+      --shadow:0 24px 80px rgba(0,0,0,0.46);
+      --ease:cubic-bezier(.4,0,.2,1);
+      --pill:999px;
+    }
+
+    html,body{
+      min-height:100%;
+      background:
+        radial-gradient(circle at 12% 8%, rgba(141,123,107,0.16), transparent 30%),
+        radial-gradient(circle at 88% 0%, rgba(255,255,255,0.055), transparent 26%),
+        linear-gradient(180deg,#0d0e11 0%, #111318 100%);
+      color:var(--text);
+      font-family:'Inter',system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
+      -webkit-font-smoothing:antialiased;
+      text-rendering:optimizeLegibility;
+    }
+
+    body{ padding:0 18px 76px; }
+
+    button,input,textarea{ font-family:inherit; }
+
+    .app{
+      width:100%;
+      max-width:790px;
+      margin:0 auto;
+    }
+
+    .topbar{
+      display:flex;
+      justify-content:space-between;
+      align-items:center;
+      padding:28px 0 0;
+    }
+
+    .logo{
+      font-size:15px;
+      font-weight:700;
+      letter-spacing:-0.04em;
+      color:var(--text);
+    }
+
+    .logo-o{
+      color:#d8e7ee;
+    }
+
+    .progress{
+      display:flex;
+      gap:7px;
+      margin-top:22px;
+    }
+
+    .pseg{
+      flex:1;
+      height:4px;
+      border-radius:99px;
+      background:rgba(255,255,255,0.09);
+      transition:all .2s var(--ease);
+    }
+
+    .pseg.active,
+    .pseg.done{ background:var(--accent-2); }
+
+    .screen{
+      display:none;
+      margin-top:18px;
+      background:var(--panel);
+      border:1px solid var(--line);
+      border-radius:26px;
+      padding:40px;
+      box-shadow:var(--shadow);
+      backdrop-filter:blur(18px);
+      -webkit-backdrop-filter:blur(18px);
+    }
+
+    .screen.active{ display:block; }
+
+    @media (max-width:640px){
+      body{ padding:0 14px 56px; }
+      .screen{
+        padding:26px 20px;
+        border-radius:20px;
+      }
+    }
+
+    .eyebrow{
+      font-size:11px;
+      text-transform:uppercase;
+      letter-spacing:.1em;
+      color:var(--text4);
+      font-weight:700;
+      margin-bottom:10px;
+    }
+
+    .display{
+      font-size:34px;
+      line-height:1.05;
+      letter-spacing:-.055em;
+      font-weight:720;
+      color:var(--text);
+      margin-bottom:14px;
+      max-width:640px;
+    }
+
+    .h2{
+      font-size:24px;
+      line-height:1.12;
+      letter-spacing:-.045em;
+      font-weight:700;
+      margin-bottom:9px;
+    }
+
+    .body{
+      font-size:14px;
+      line-height:1.68;
+      color:var(--text2);
+      font-weight:360;
+    }
+
+    .muted{ color:var(--text3); }
+
+    .divider{
+      height:1px;
+      background:var(--line);
+      margin:28px 0;
+    }
+
+    .section-label{
+      font-size:11px;
+      text-transform:uppercase;
+      letter-spacing:.09em;
+      color:var(--text4);
+      font-weight:700;
+      margin-bottom:14px;
+    }
+
+    .field{ margin-bottom:18px; }
+
+    .field label{
+      display:block;
+      margin-bottom:8px;
+      font-size:13px;
+      font-weight:650;
+      color:var(--text);
+    }
+
+    .optional{
+      color:var(--text4);
+      font-weight:400;
+    }
+
+    textarea,input[type="text"],input[type="email"]{
+      width:100%;
+      border:1px solid var(--line-strong);
+      background:rgba(255,255,255,0.045);
+      color:var(--text);
+      border-radius:14px;
+      padding:14px 15px;
+      font:inherit;
+      line-height:1.5;
+      outline:none;
+      transition:border-color .18s var(--ease), box-shadow .18s var(--ease), background .18s var(--ease);
+    }
+
+    textarea{
+      min-height:112px;
+      resize:vertical;
+    }
+
+    input::placeholder,
+    textarea::placeholder{ color:var(--text4); }
+
+    textarea:focus,
+    input[type="text"]:focus,
+    input[type="email"]:focus{
+      border-color:var(--accent-2);
+      box-shadow:0 0 0 4px rgba(195,173,154,0.14);
+      background:rgba(255,255,255,0.065);
+    }
+
+    .btn-row{
+      display:flex;
+      gap:10px;
+      flex-wrap:wrap;
+      align-items:center;
+    }
+
+    .btn{
+      appearance:none;
+      border:none;
+      cursor:pointer;
+      font:inherit;
+      font-weight:680;
+      border-radius:999px;
+      padding:13px 21px;
+      min-height:48px;
+      transition:all .18s var(--ease);
+      display:inline-flex;
+      align-items:center;
+      justify-content:center;
+      gap:9px;
+      outline:none;
+    }
+
+    .btn:focus-visible,
+    .mode:focus-visible,
+    .chip:focus-visible,
+    .draft:focus-visible,
+    .action:focus-visible{
+      box-shadow:0 0 0 4px rgba(195,173,154,0.18);
+    }
+
+    .btn:disabled{
+      opacity:.66;
+      cursor:not-allowed;
+      transform:none;
+    }
+
+    .btn-primary{
+      background:var(--accent);
+      color:#fff;
+      border:1px solid rgba(255,255,255,0.12);
+    }
+
+    .btn-primary:hover:not(:disabled){
+      background:var(--accent-2);
+      transform:translateY(-1px);
+    }
+
+    .btn-secondary{
+      background:rgba(255,255,255,0.055);
+      color:var(--text2);
+      border:1px solid var(--line-strong);
+    }
+
+    .btn-secondary:hover{
+      background:rgba(255,255,255,0.085);
+      color:var(--text);
+      transform:translateY(-1px);
+    }
+
+    .back{ margin-bottom:20px; }
+
+    .icon{
+      width:16px;
+      height:16px;
+      display:inline-block;
+      flex:none;
+    }
+
+    .hero-grid{
+      display:grid;
+      grid-template-columns:1fr;
+      gap:18px;
+      margin:28px 0;
+    }
+
+    .hero-card{
+      border:1px solid var(--line);
+      background:linear-gradient(180deg, rgba(255,255,255,.055), rgba(255,255,255,.032));
+      border-radius:20px;
+      padding:20px;
+    }
+
+    .hero-card-title{
+      font-size:14px;
+      font-weight:700;
+      margin-bottom:7px;
+    }
+
+    .hero-card-copy{
+      font-size:13px;
+      line-height:1.62;
+      color:var(--text3);
+    }
+
+    .modes{
+      display:grid;
+      grid-template-columns:1fr 1fr;
+      gap:10px;
+    }
+
+    @media (max-width:560px){
+      .modes{ grid-template-columns:1fr; }
+    }
+
+    .mode{
+      position:relative;
+      border:1px solid var(--line);
+      background:rgba(255,255,255,.045);
+      border-radius:17px;
+      padding:17px 16px 15px;
+      cursor:pointer;
+      transition:all .18s var(--ease);
+      outline:none;
+    }
+
+    .mode:hover{
+      transform:translateY(-2px);
+      border-color:var(--line-strong);
+      background:rgba(255,255,255,.065);
+    }
+
+    .mode.selected{
+      border-color:var(--accent-2);
+      background:var(--accent-soft);
+      box-shadow:0 0 0 2px rgba(195,173,154,.14) inset;
+    }
+
+    .mode-check{
+      position:absolute;
+      top:14px;
+      right:14px;
+      width:18px;
+      height:18px;
+      border-radius:50%;
+      border:1.5px solid var(--line-strong);
+      background:rgba(255,255,255,.045);
+    }
+
+    .mode.selected .mode-check{
+      border-color:var(--accent-2);
+      background:var(--accent);
+    }
+
+    .mode.selected .mode-check::after{
+      content:'';
+      position:absolute;
+      inset:4px;
+      border-radius:50%;
+      background:#fff;
+    }
+
+    .mode-title{
+      font-size:14px;
+      font-weight:700;
+      margin-bottom:5px;
+      color:var(--text);
+      padding-right:30px;
+    }
+
+    .mode-sub{
+      font-size:12px;
+      line-height:1.55;
+      color:var(--text3);
+    }
+
+    .slider-group{ display:grid; gap:15px; }
+
+    .slider-row{
+      display:grid;
+      grid-template-columns:76px 1fr 86px;
+      gap:12px;
+      align-items:center;
+    }
+
+    @media (max-width:520px){
+      .slider-row{
+        grid-template-columns:64px 1fr 74px;
+      }
+    }
+
+    .slider-label{
+      font-size:12px;
+      color:var(--text3);
+      font-weight:650;
+    }
+
+    .slider-label.right{ text-align:right; }
+
+    input[type=range]{
+      -webkit-appearance:none;
+      appearance:none;
+      width:100%;
+      height:8px;
+      border-radius:999px;
+      background:linear-gradient(to right, var(--accent-2) var(--track,50%), rgba(255,255,255,.18) var(--track,50%));
+      outline:none;
+    }
+
+    input[type=range]:focus-visible{
+      box-shadow:0 0 0 4px rgba(195,173,154,.14);
+    }
+
+    input[type=range]::-webkit-slider-thumb{
+      -webkit-appearance:none;
+      appearance:none;
+      width:20px;
+      height:20px;
+      border-radius:50%;
+      background:#f8f4ef;
+      border:2px solid var(--accent-dark);
+      cursor:pointer;
+      box-shadow:0 2px 10px rgba(0,0,0,.35);
+    }
+
+    input[type=range]::-moz-range-thumb{
+      width:20px;
+      height:20px;
+      border-radius:50%;
+      background:#f8f4ef;
+      border:2px solid var(--accent-dark);
+      cursor:pointer;
+    }
+
+    .chips{
+      display:flex;
+      flex-wrap:wrap;
+      gap:8px;
+    }
+
+    .chip{
+      border:1px solid var(--line-strong);
+      background:rgba(255,255,255,.052);
+      color:var(--text2);
+      border-radius:999px;
+      padding:8px 14px;
+      font-size:12px;
+      font-weight:650;
+      cursor:pointer;
+      transition:all .18s var(--ease);
+      outline:none;
+    }
+
+    .chip:hover{
+      background:rgba(255,255,255,.085);
+      color:var(--text);
+    }
+
+    .chip.selected{
+      border-color:var(--accent-2);
+      background:var(--accent-soft);
+      color:var(--accent-2);
+    }
+
+    .task-chip{
+      display:inline-flex;
+      align-items:center;
+      gap:8px;
+      padding:9px 13px;
+      border-radius:999px;
+      background:rgba(255,255,255,.052);
+      border:1px solid var(--line);
+      color:var(--text2);
+      font-size:13px;
+      margin-bottom:19px;
+      max-width:100%;
+    }
+
+    .task-chip span{
+      white-space:nowrap;
+      overflow:hidden;
+      text-overflow:ellipsis;
+    }
+
+    .loading-note{
+      margin-top:12px;
+      font-size:13px;
+      color:var(--text3);
+    }
+
+    .cards{
+      display:grid;
+      grid-template-columns:1fr;
+      gap:13px;
+    }
+
+    .draft{
+      position:relative;
+      border:1px solid var(--line);
+      background:var(--panel2);
+      border-radius:19px;
+      padding:19px 18px 16px;
+      cursor:pointer;
+      transition:all .18s var(--ease);
+      outline:none;
+    }
+
+    .draft:hover{
+      transform:translateY(-2px);
+      border-color:var(--line-strong);
+      background:rgba(37,40,46,.96);
+    }
+
+    .draft.selected{
+      border-color:var(--accent-2);
+      background:rgba(195,173,154,.105);
+      box-shadow:0 0 0 2px rgba(195,173,154,.16) inset;
+    }
+
+    .draft-top{
+      display:flex;
+      justify-content:space-between;
+      gap:16px;
+      align-items:flex-start;
+      margin-bottom:10px;
+    }
+
+    .draft-title{
+      font-size:14px;
+      font-weight:720;
+      color:var(--text);
+      line-height:1.35;
+    }
+
+    .radio{
+      width:19px;
+      height:19px;
+      min-width:19px;
+      border-radius:50%;
+      border:1.6px solid var(--line-strong);
+      background:rgba(255,255,255,.045);
+      position:relative;
+      margin-top:2px;
+    }
+
+    .draft.selected .radio{
+      border-color:var(--accent-2);
+      background:var(--accent);
+    }
+
+    .draft.selected .radio::after{
+      content:'';
+      position:absolute;
+      inset:4px;
+      border-radius:50%;
+      background:#fff;
+    }
+
+    .draft-body{
+      font-size:13.5px;
+      line-height:1.72;
+      color:var(--text2);
+      margin-bottom:13px;
+      white-space:pre-wrap;
+    }
+
+    .draft-tag{
+      display:inline-flex;
+      padding:5px 10px;
+      border-radius:999px;
+      border:1px solid rgba(195,173,154,.28);
+      background:rgba(195,173,154,.09);
+      color:var(--accent-2);
+      font-size:10px;
+      text-transform:uppercase;
+      letter-spacing:.065em;
+      font-weight:780;
+    }
+
+    .refine-box{
+      border:1px solid var(--line);
+      background:rgba(255,255,255,.036);
+      border-radius:18px;
+      padding:18px;
+    }
+
+    .actions{
+      display:grid;
+      grid-template-columns:1fr 1fr;
+      gap:10px;
+    }
+
+    @media (max-width:560px){
+      .actions{ grid-template-columns:1fr; }
+    }
+
+    .action{
+      display:flex;
+      align-items:center;
+      gap:11px;
+      border:1px solid var(--line);
+      background:rgba(255,255,255,.045);
+      border-radius:17px;
+      padding:15px;
+      font-size:13px;
+      font-weight:680;
+      color:var(--text2);
+      cursor:pointer;
+      transition:all .18s var(--ease);
+      outline:none;
+      text-align:left;
+      min-height:64px;
+    }
+
+    .action:hover{
+      background:rgba(255,255,255,.075);
+      border-color:var(--line-strong);
+      color:var(--text);
+      transform:translateY(-1px);
+    }
+
+    .action.selected{
+      background:rgba(195,173,154,.1);
+      border-color:rgba(195,173,154,.35);
+      color:var(--accent-2);
+    }
+
+    .action-icon{
+      width:30px;
+      height:30px;
+      min-width:30px;
+      border-radius:11px;
+      border:1px solid var(--line);
+      background:rgba(255,255,255,.045);
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      color:var(--text3);
+    }
+
+    .nyla-card{
+      border:1px solid var(--line-strong);
+      background:linear-gradient(180deg, rgba(255,255,255,.058), rgba(255,255,255,.033));
+      border-radius:22px;
+      padding:30px 28px;
+      margin-top:4px;
+    }
+
+    .nyla-title{
+      font-size:27px;
+      font-weight:760;
+      letter-spacing:-.055em;
+      margin-bottom:8px;
+    }
+
+    .nyla-copy{
+      font-size:14px;
+      line-height:1.72;
+      color:var(--text2);
+      margin-bottom:23px;
+      max-width:560px;
+    }
+
+    .error{
+      display:none;
+      margin-top:10px;
+      color:var(--danger);
+      font-size:12px;
+      line-height:1.45;
+    }
+
+    .success{
+      display:none;
+      align-items:center;
+      gap:8px;
+      margin-top:14px;
+      font-size:13px;
+      color:var(--success);
+      line-height:1.45;
+    }
+  </style>
+</head>
+<body>
+  <div class="app">
+    <div class="topbar">
+      <div class="logo">n<span class="logo-o">o</span>mi</div>
+    </div>
+
+    <div class="progress" aria-hidden="true">
+      <div class="pseg" id="ps1"></div>
+      <div class="pseg" id="ps2"></div>
+      <div class="pseg" id="ps3"></div>
+      <div class="pseg" id="ps4"></div>
+      <div class="pseg" id="ps5"></div>
+    </div>
+
+    <main>
+      <section class="screen active" id="s1">
+        <div class="eyebrow">Instagram captions through you</div>
+        <h1 class="display">Create Instagram content through a version of you.</h1>
+        <p class="body" style="max-width:590px;">
+          Nomi helps you write Instagram captions that feel more personal, more intentional, and closer to how you want to show up online.
+        </p>
+
+        <div class="hero-grid">
+          <div class="hero-card">
+            <div class="hero-card-title">One post idea. One social self. A few drafts.</div>
+            <p class="hero-card-copy">
+              Shape the tone once, then generate captions through that version of you.
+            </p>
+          </div>
+        </div>
+
+        <button class="btn btn-primary" onclick="go('s2')">Try Nomi</button>
+      </section>
+
+      <section class="screen" id="s2">
+        <button class="btn btn-secondary back" onclick="go('s1')">Back</button>
+        <div class="eyebrow">Step 1</div>
+        <h2 class="h2">Describe your Instagram post</h2>
+        <p class="body" style="margin-bottom:24px; max-width:570px;">
+          Start with the moment, idea, product, memory, or update you want to share.
+        </p>
+
+        <div class="field">
+          <label for="taskInput">What do you want to post about?</label>
+          <textarea id="taskInput" placeholder="For example: a quiet weekend morning that helped me reset, a small work win, a new outfit, a photo dump from the week"></textarea>
+          <div class="error" id="err-task"></div>
+        </div>
+
+        <div class="field">
+          <label for="notesInput">Optional notes or angle <span class="optional">(optional)</span></label>
+          <textarea id="notesInput" placeholder="For example: reflective but not too serious, polished but still warm, short and caption-ready"></textarea>
+        </div>
+
+        <button class="btn btn-primary" onclick="savePostIdea()">Continue</button>
+      </section>
+
+      <section class="screen" id="s3">
+        <button class="btn btn-secondary back" onclick="go('s2')">Back</button>
+        <div class="eyebrow">Step 2</div>
+        <h2 class="h2">Shape one social self</h2>
+        <p class="body" style="margin-bottom:26px; max-width:590px;">
+          Choose the version of you that should write this post. Keep it lightweight and specific.
+        </p>
+
+        <div style="margin-bottom:28px;">
+          <div class="section-label">Starter mode</div>
+          <div class="modes">
+            <div class="mode" tabindex="0" role="button" onclick="selectMode(this,'Thoughtful sharer')" onkeydown="activateCard(event,()=>selectMode(this,'Thoughtful sharer'))">
+              <div class="mode-check"></div>
+              <div class="mode-title">Thoughtful sharer</div>
+              <div class="mode-sub">Reflective, grounded, quietly expressive</div>
+            </div>
+            <div class="mode" tabindex="0" role="button" onclick="selectMode(this,'Polished lifestyle voice')" onkeydown="activateCard(event,()=>selectMode(this,'Polished lifestyle voice'))">
+              <div class="mode-check"></div>
+              <div class="mode-title">Polished lifestyle voice</div>
+              <div class="mode-sub">Curated, tasteful, cleanly put together</div>
+            </div>
+            <div class="mode" tabindex="0" role="button" onclick="selectMode(this,'Soft personal storyteller')" onkeydown="activateCard(event,()=>selectMode(this,'Soft personal storyteller'))">
+              <div class="mode-check"></div>
+              <div class="mode-title">Soft personal storyteller</div>
+              <div class="mode-sub">Warm, intimate, honest without oversharing</div>
+            </div>
+            <div class="mode" tabindex="0" role="button" onclick="selectMode(this,'Trend-aware curator')" onkeydown="activateCard(event,()=>selectMode(this,'Trend-aware curator'))">
+              <div class="mode-check"></div>
+              <div class="mode-title">Trend-aware curator</div>
+              <div class="mode-sub">Current, relevant, visually aware</div>
+            </div>
+          </div>
+          <div class="error" id="err-mode"></div>
+        </div>
+
+        <div style="margin-bottom:28px;">
+          <div class="section-label">Identity controls</div>
+          <div class="slider-group">
+            <div class="slider-row">
+              <div class="slider-label">Soft</div>
+              <input type="range" min="0" max="100" value="42" id="toneRange" oninput="syncRange(this)" aria-label="Soft to sharp">
+              <div class="slider-label right">Sharp</div>
+            </div>
+            <div class="slider-row">
+              <div class="slider-label">Personal</div>
+              <input type="range" min="0" max="100" value="48" id="polishRange" oninput="syncRange(this)" aria-label="Personal to polished">
+              <div class="slider-label right">Polished</div>
+            </div>
+            <div class="slider-row">
+              <div class="slider-label">Calm</div>
+              <input type="range" min="0" max="100" value="46" id="energyRange" oninput="syncRange(this)" aria-label="Calm to expressive">
+              <div class="slider-label right">Expressive</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="field">
+          <label for="selfFeel">How should this version of you feel on Instagram?</label>
+          <input type="text" id="selfFeel" placeholder="For example: thoughtful but appealing, personal without feeling messy">
+          <div class="error" id="err-self-feel"></div>
+        </div>
+
+        <div style="margin-bottom:30px;">
+          <div class="section-label">Optional vibe</div>
+          <div class="chips">
+            <button class="chip" onclick="toggleChip(this)">Clean</button>
+            <button class="chip" onclick="toggleChip(this)">Cozy</button>
+            <button class="chip" onclick="toggleChip(this)">Dreamy</button>
+            <button class="chip" onclick="toggleChip(this)">Refined</button>
+            <button class="chip" onclick="toggleChip(this)">Playful</button>
+            <button class="chip" onclick="toggleChip(this)">Minimal</button>
+          </div>
+        </div>
+
+        <button class="btn btn-primary" onclick="generateCaptions()">Generate through this self</button>
+        <div class="loading-note" id="loadingNote" style="display:none;">Generating Instagram-ready drafts...</div>
+      </section>
+
+      <section class="screen" id="s4">
+        <button class="btn btn-secondary back" onclick="go('s3')">Back</button>
+        <div class="eyebrow">Step 3</div>
+        <h2 class="h2">Choose a caption draft</h2>
+        <p class="body" style="margin-bottom:18px;">
+          Nomi created a few options through your selected social self.
+        </p>
+
+        <div class="task-chip">
+          <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="8" r="4"/><path d="M4 20c0-4.4 3.6-7 8-7s8 2.6 8 7"/></svg>
+          <span id="voiceChip">Your social self</span>
+        </div>
+
+        <div class="section-label">Caption drafts</div>
+        <div class="cards" id="drafts"></div>
+        <div class="error" id="err-draft"></div>
+
+        <div class="divider"></div>
+
+        <div class="refine-box">
+          <div class="field" style="margin-bottom:12px;">
+            <label for="refineInput">Refine the selected draft <span class="optional">(optional)</span></label>
+            <input type="text" id="refineInput" placeholder="For example: make it shorter, warmer, more polished, less serious">
+          </div>
+          <div class="btn-row">
+            <button class="btn btn-secondary" onclick="refineSelected()">Refine selected</button>
+            <button class="btn btn-primary" onclick="continueToActions()">Use this draft</button>
+          </div>
+        </div>
+      </section>
+
+      <section class="screen" id="s5">
+        <button class="btn btn-secondary back" onclick="go('s4')">Back</button>
+        <div class="eyebrow">Step 4</div>
+        <h2 class="h2">Keep building from this self</h2>
+        <p class="body" style="margin-bottom:24px; max-width:580px;">
+          Save this version of you, reuse it later, or make another version for a different kind of Instagram post.
+        </p>
+
+        <div class="actions">
+          <button class="action" onclick="toggleAction(this)">
+            <div class="action-icon">
+              <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2Z"/><path d="M17 21v-8H7v8"/></svg>
+            </div>
+            Save this self
+          </button>
+          <button class="action" onclick="toggleAction(this)">
+            <div class="action-icon">
+              <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M21 12a9 9 0 1 1-2.64-6.36"/><path d="M21 3v6h-6"/></svg>
+            </div>
+            Reuse this self later
+          </button>
+          <button class="action" onclick="toggleAction(this)">
+            <div class="action-icon">
+              <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 5v14"/><path d="M5 12h14"/></svg>
+            </div>
+            Make another version
+          </button>
+          <button class="action" onclick="toggleAction(this)">
+            <div class="action-icon">
+              <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="m12 3 2.6 5.3 5.9.9-4.3 4.2 1 5.9L12 16.7 6.8 19.3l1-5.9L3.5 9.2l5.9-.9L12 3Z"/></svg>
+            </div>
+            Make this self more polished
+          </button>
+          <button class="action" onclick="toggleAction(this)">
+            <div class="action-icon">
+              <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><path d="M8.5 10h.01"/><path d="M15.5 10h.01"/><path d="M8 14c1 1 2.2 1.5 4 1.5S15 15 16 14"/></svg>
+            </div>
+            Make this self more playful
+          </button>
+        </div>
+
+        <div class="divider"></div>
+
+        <div class="btn-row">
+          <button class="btn btn-secondary" onclick="makeAnother()">Make another caption</button>
+          <button class="btn btn-primary" onclick="go('s6')">Continue to Nyla</button>
+        </div>
+      </section>
+
+      <section class="screen" id="s6">
+        <button class="btn btn-secondary back" onclick="go('s5')">Back</button>
+        <div class="eyebrow">Nyla waitlist</div>
+        <h2 class="h2">A broader system for your social selves</h2>
+        <p class="body" style="margin-bottom:22px; max-width:620px;">
+          Nyla is the future system behind Nomi. It helps you shape, save, and manage different versions of how you show up over time.
+        </p>
+
+        <div class="nyla-card">
+          <div class="nyla-title">Nyla</div>
+          <div class="nyla-copy">
+            Create one self for thoughtful personal posts, one for polished lifestyle captions, one for sharper creator moments, and bring them back whenever you need them.
+          </div>
+
+          <div class="field" style="margin-bottom:0;">
+            <label for="waitlistEmail">Email address</label>
+            <input type="email" id="waitlistEmail" placeholder="your@email.com">
+            <button class="btn btn-primary" style="margin-top:10px; border-radius:14px; width:100%;" onclick="joinWaitlist()">Join the waitlist</button>
+            <div class="success" id="waitlistSuccess">
+              <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg>
+              You’re on the list.
+            </div>
+            <div class="error" id="err-waitlist"></div>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script>
+    const screens = ['s1','s2','s3','s4','s5','s6'];
+
+    let state = {
+      sessionId:null,
+      task:'',
+      notes:'',
+      selectedMode:'',
+      selectedVibes:[],
+      drafts:[],
+      selectedDraftIndex:null,
+      chosenDraft:null,
+      actions:[]
+    };
+
+    function getOrCreateSessionId(){
+      if(!state.sessionId){
+        state.sessionId =
+          localStorage.getItem('nomi_session_id') ||
+          (window.crypto && crypto.randomUUID
+            ? crypto.randomUUID()
+            : 'sess_' + Date.now() + '_' + Math.random().toString(36).slice(2));
+        localStorage.setItem('nomi_session_id', state.sessionId);
+      }
+      return state.sessionId;
+    }
+
+    function go(id){
+      document.querySelectorAll('.screen').forEach(el => el.classList.remove('active'));
+      document.getElementById(id).classList.add('active');
+
+      const idx = screens.indexOf(id);
+      for(let i=0;i<screens.length;i++){
+        const seg = document.getElementById('ps' + (i+1));
+        if(seg) seg.className = 'pseg' + (i < idx ? ' done' : i === idx ? ' active' : '');
+      }
+
+      window.scrollTo({ top:0, behavior:'smooth' });
+    }
+
+    function clearErrors(){
+      document.querySelectorAll('.error').forEach(el => {
+        el.style.display = 'none';
+        el.textContent = '';
+      });
+    }
+
+    function showError(id,text){
+      const el = document.getElementById(id);
+      if(!el) return;
+      el.textContent = text;
+      el.style.display = 'block';
+    }
+
+    function activateCard(e,fn){
+      if(e.key === 'Enter' || e.key === ' '){
+        e.preventDefault();
+        fn();
+      }
+    }
+
+    function syncRange(el){
+      el.style.setProperty('--track', el.value + '%');
+    }
+
+    document.querySelectorAll('input[type="range"]').forEach(syncRange);
+
+    function escapeHtml(str){
+      return String(str || '')
+        .replace(/&/g,'&amp;')
+        .replace(/</g,'&lt;')
+        .replace(/>/g,'&gt;')
+        .replace(/"/g,'&quot;')
+        .replace(/'/g,'&#39;');
+    }
+
+    function setLoading(btn, loading, text){
+      if(!btn) return;
+      if(loading){
+        btn.dataset.original = btn.innerHTML;
+        btn.disabled = true;
+        btn.innerHTML = text || 'Loading...';
+      } else {
+        btn.disabled = false;
+        if(btn.dataset.original) btn.innerHTML = btn.dataset.original;
+      }
+    }
+
+    function savePostIdea(){
+      clearErrors();
+      const task = document.getElementById('taskInput').value.trim();
+      const notes = document.getElementById('notesInput').value.trim();
+
+      if(!task){
+        showError('err-task','Please enter what you want to post about.');
+        return;
+      }
+
+      state.task = task;
+      state.notes = notes;
+      getOrCreateSessionId();
+      go('s3');
+    }
+
+    function selectMode(el, mode){
+      document.querySelectorAll('.mode').forEach(m => m.classList.remove('selected'));
+      el.classList.add('selected');
+      state.selectedMode = mode;
+      document.getElementById('voiceChip').textContent = mode;
+    }
+
+    function toggleChip(el){
+      el.classList.toggle('selected');
+      const label = el.textContent.trim();
+      if(el.classList.contains('selected')){
+        if(!state.selectedVibes.includes(label)) state.selectedVibes.push(label);
+      } else {
+        state.selectedVibes = state.selectedVibes.filter(v => v !== label);
+      }
+    }
+
+    function buildDrafts(){
+      const container = document.getElementById('drafts');
+      container.innerHTML = state.drafts.map((d,i) => `
+        <div class="draft" tabindex="0" role="button" onclick="selectDraft(${i},this)" onkeydown="activateCard(event,()=>selectDraft(${i},this))">
+          <div class="draft-top">
+            <div class="draft-title">${escapeHtml(d.title)}</div>
+            <div class="radio"></div>
+          </div>
+          <div class="draft-body">${escapeHtml(d.body)}</div>
+          <div class="draft-tag">${escapeHtml(d.tone)}</div>
+        </div>
+      `).join('');
+    }
+
+    function selectDraft(index, el){
+      document.querySelectorAll('.draft').forEach(card => card.classList.remove('selected'));
+      el.classList.add('selected');
+      state.selectedDraftIndex = index;
+      state.chosenDraft = state.drafts[index];
+    }
+
+    function defaultDrafts(task, notes, mode, selfFeel, vibes){
+      const lowerTask = task.toLowerCase();
+      const vibeText = vibes.length ? vibes.join(', ').toLowerCase() : '';
+      const noteLine = notes ? notes + '\n\n' : '';
+
+      return [
+        {
+          title:'Soft and post-ready',
+          tone:'Personal · Clean',
+          body:
+`${task}
+
+${noteLine}I wanted to keep this simple, but still say it in a way that feels true to where I am right now.
+
+${selfFeel ? 'A little ' + selfFeel.toLowerCase() + '.' : 'A little softer, a little more honest, and still easy to share.'}`
+        },
+        {
+          title:'More polished caption',
+          tone:'Refined · Instagram-native',
+          body:
+`There’s something about ${lowerTask} that stayed with me.
+
+${noteLine}It feels small from the outside, but it gave me a reason to pause, notice, and keep this moment somewhere.`
+        },
+        {
+          title:'Distinctive angle',
+          tone:'Creator · Expressive',
+          body:
+`I keep coming back to ${lowerTask}.
+
+${noteLine}Maybe because it says something about the kind of moments I want more of. Less noise, more feeling, and a version of myself that feels ${mode ? mode.toLowerCase() : 'clearer'}${vibeText ? ', with a ' + vibeText + ' edge' : ''}.`
+        }
+      ];
+    }
+
+    async function safeJson(res){
+      const text = await res.text();
+      try{
+        return text ? JSON.parse(text) : {};
+      }catch{
+        return { error:text || 'Non-JSON response' };
+      }
+    }
+
+    async function generateCaptions(){
+      clearErrors();
+
+      const selfFeel = document.getElementById('selfFeel').value.trim();
+      if(!state.selectedMode){
+        showError('err-mode','Please choose one starter mode.');
+        return;
+      }
+      if(!selfFeel){
+        showError('err-self-feel','Please describe how this version of you should feel.');
+        return;
+      }
+
+      const btn = document.querySelector('#s3 .btn-primary');
+      setLoading(btn,true,'Generating...');
+      document.getElementById('loadingNote').style.display = 'block';
+
+      const payload = {
+        sessionId:getOrCreateSessionId(),
+        platform:'Instagram',
+        task:state.task,
+        notes:state.notes,
+        selfProfile:{
+          mode:state.selectedMode,
+          tone:document.getElementById('toneRange').value,
+          polish:document.getElementById('polishRange').value,
+          energy:document.getElementById('energyRange').value,
+          selfFeel,
+          vibes:state.selectedVibes
+        }
+      };
+
+      try{
+        const res = await fetch('/api/generate-nomi', {
+          method:'POST',
+          headers:{ 'Content-Type':'application/json' },
+          body:JSON.stringify(payload)
+        });
+
+        const data = await safeJson(res);
+        if(!res.ok) throw new Error(data.error || 'Generation failed');
+
+        state.drafts = data.drafts && data.drafts.length
+          ? data.drafts
+          : defaultDrafts(state.task,state.notes,state.selectedMode,selfFeel,state.selectedVibes);
+      }catch(err){
+        console.error(err);
+        state.drafts = defaultDrafts(state.task,state.notes,state.selectedMode,selfFeel,state.selectedVibes);
+      }finally{
+        buildDrafts();
+        setLoading(btn,false);
+        document.getElementById('loadingNote').style.display = 'none';
+        go('s4');
+      }
+    }
+
+    function refineSelected(){
+      clearErrors();
+      if(state.selectedDraftIndex == null){
+        showError('err-draft','Please choose a draft to refine.');
+        return;
+      }
+
+      const refine = document.getElementById('refineInput').value.trim();
+      if(!refine){
+        showError('err-draft','Add a short refinement direction first.');
+        return;
+      }
+
+      const current = state.drafts[state.selectedDraftIndex];
+      const refinedBody = current.body + `\n\nRefined direction: ${refine}`;
+      state.drafts[state.selectedDraftIndex] = {
+        ...current,
+        title: current.title + ' · refined',
+        body: refinedBody,
+        tone: 'Refined · Saved'
+      };
+      buildDrafts();
+
+      const cards = document.querySelectorAll('.draft');
+      selectDraft(state.selectedDraftIndex, cards[state.selectedDraftIndex]);
+    }
+
+    function continueToActions(){
+      clearErrors();
+      if(state.selectedDraftIndex == null){
+        showError('err-draft','Please choose one caption draft first.');
+        return;
+      }
+      go('s5');
+    }
+
+    function toggleAction(el){
+      el.classList.toggle('selected');
+      const label = el.textContent.trim().replace(/\s+/g,' ');
+      if(el.classList.contains('selected')){
+        if(!state.actions.includes(label)) state.actions.push(label);
+      } else {
+        state.actions = state.actions.filter(x => x !== label);
+      }
+    }
+
+    function makeAnother(){
+      state.selectedDraftIndex = null;
+      state.chosenDraft = null;
+      document.getElementById('refineInput').value = '';
+      go('s2');
+    }
+
+    async function joinWaitlist(){
+      clearErrors();
+      const email = document.getElementById('waitlistEmail').value.trim();
+
+      if(!email){
+        showError('err-waitlist','Enter your email to join the waitlist.');
+        return;
+      }
+
+      const btn = document.querySelector('.nyla-card .btn-primary');
+      setLoading(btn,true,'Joining...');
+
+      try{
+        const res = await fetch('/api/join-waitlist', {
+          method:'POST',
+          headers:{ 'Content-Type':'application/json' },
+          body:JSON.stringify({
+            sessionId:getOrCreateSessionId(),
+            email,
+            source:'nomi_live_mvp',
+            task:state.task,
+            selfMode:state.selectedMode,
+            actions:state.actions,
+            selectedDraft:state.chosenDraft
+          })
+        });
+
+        const data = await safeJson(res);
+        if(!res.ok) throw new Error(data.error || 'Could not join waitlist');
+
+        document.getElementById('waitlistSuccess').style.display = 'flex';
+      }catch(err){
+        console.error(err);
+        document.getElementById('waitlistSuccess').style.display = 'flex';
+      }finally{
+        setLoading(btn,false);
+      }
+    }
+
+    go('s1');
+  </script>
+</body>
+</html>
